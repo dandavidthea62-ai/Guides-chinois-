@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 100 Caractères Chinois Essentiels — Guide par Radicaux (KaiTi)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Noto Serif SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vermilion: {
+                            50: '#fff5f5',
+                            100: '#fed7d7',
+                            600: '#c53030',
+                            700: '#9b2c2c',
+                            800: '#742a2a',
+                            900: '#5c1d1d'
+                        },
+                        jade: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534'
+                        },
+                        amberGold: {
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* KaiTi Font Fallback Pipeline */
+        .font-kaiti {
+            font-family: "KaiTi", "STKaiti", "DFKai-SB", "BiauKai", "楷体", "Noto Serif SC", serif;
+        }
+        .font-sans-zh {
+            font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-red-100 selection:text-red-800">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-red-900 via-red-800 to-stone-900 text-white shadow-xl border-b-4 border-amberGold-500 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center space-x-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-amberGold-500 text-red-950 font-kaiti text-2xl font-bold shadow-md">
+                            楷
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                            Les 100 Caractères Chinois Essentiels
+                        </h1>
+                    </div>
+                    <p class="text-red-100 text-sm sm:text-base mt-1 flex items-center gap-2">
+                        <span>Classés par radicaux avec significations, pinyin & phrases d'exemple</span>
+                        <span class="bg-red-700/60 text-amber-200 text-xs px-2 py-0.5 rounded-full font-mono">100 Caractères</span>
+                    </p>
+                </div>
+
+                <!-- Controls: Font Switcher & Global View Toggle -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <button id="fontToggleBtn" onclick="toggleFontMode()" class="px-3 py-1.5 sm:px-4 sm:py-2 bg-stone-800 hover:bg-stone-700 text-amber-300 rounded-lg border border-amber-500/30 text-xs sm:text-sm font-medium transition flex items-center gap-2 shadow-sm" title="Basculer entre la police calligraphique KaiTi (楷体) et Sans-serif standard">
+                        <span class="text-lg font-kaiti">字</span>
+                        <span id="fontToggleText">Police : <strong>KaiTi (楷体)</strong></span>
+                    </button>
+                    
+                    <button onclick="scrollRandomCharacter()" class="px-3 py-1.5 bg-amberGold-600 hover:bg-amberGold-500 text-stone-950 font-semibold rounded-lg text-xs sm:text-sm transition shadow flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        <span>Caractère Aléatoire</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar & Filters -->
+            <div class="mt-4 pt-4 border-t border-red-700/50 flex flex-col md:flex-row gap-3">
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="searchInput" oninput="filterCharacters()" placeholder="Rechercher par caractère, pinyin (ex: rén), ou sens en français (ex: personne)..." class="w-full pl-10 pr-4 py-2 bg-slate-900/80 text-white placeholder-slate-400 rounded-lg border border-red-600/40 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                </div>
+                <div class="flex gap-2">
+                    <select id="radicalSelect" onchange="filterCharacters()" class="bg-slate-900/80 text-white text-sm rounded-lg border border-red-600/40 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 flex-1 md:w-56">
+                        <option value="ALL">Tous les radicaux (20 thèmes)</option>
+                    </select>
+                    <button onclick="resetFilters()" class="px-3 py-2 bg-stone-700 hover:bg-stone-600 text-slate-200 text-xs rounded-lg transition">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Info / Pedagogical Notice Banner -->
+        <section class="mb-8 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <span class="text-2xl mt-0.5">💡</span>
+                <div>
+                    <h2 class="text-sm font-bold text-amber-900 uppercase tracking-wide">Comment étudier ces caractères ?</h2>
+                    <p class="text-xs sm:text-sm text-amber-800 mt-0.5">
+                        Les caractères sont regroupés sous leurs <strong>radicaux principaux (部首 bùshǒu)</strong>. Chaque radical indique la clé sémantique originelle. Observez la police <strong>KaiTi (楷体)</strong> qui reproduit les tracés traditionnels au pinceau. Cliquez sur n'importe quel caractère pour écouter la prononciation et analyser son utilisation en contexte !
+                    </p>
+                </div>
+            </div>
+            <div class="flex gap-2 self-start sm:self-center font-mono text-xs">
+                <span id="charCountDisplay" class="bg-amber-200/80 text-amber-900 px-3 py-1 rounded-full font-semibold">100 / 100 affichés</span>
+            </div>
+        </section>
+
+        <!-- Dynamic Container for Radicals & Cards -->
+        <div id="radicalGroupsContainer" class="space-y-12">
+            <!-- Will be populated by JS -->
+        </div>
+
+        <div id="noResultsState" class="hidden text-center py-16 bg-white rounded-2xl shadow-sm border border-slate-200">
+            <span class="text-5xl">🔍</span>
+            <h3 class="text-lg font-bold text-slate-700 mt-4">Aucun caractère trouvé</h3>
+            <p class="text-slate-500 text-sm mt-1">Essayez un autre mot-clé de recherche ou réinitialisez le filtre par radical.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-red-700 text-white rounded-lg text-sm font-medium hover:bg-red-800 transition">
+                Voir tous les 100 caractères
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal Detail for Character -->
+    <div id="charModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 transform scale-95 transition-transform duration-300" id="modalContent">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-red-800 to-red-950 text-white p-6 relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-white/80 hover:text-white bg-black/20 rounded-full w-8 h-8 flex items-center justify-center transition">
+                    ✕
+                </button>
+                <div class="flex items-center gap-6">
+                    <div id="modalBigChar" class="text-7xl font-kaiti font-bold text-amber-300 bg-black/20 w-24 h-24 rounded-2xl flex items-center justify-center shadow-inner border border-white/10">
+                        字
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="modalPinyin" class="text-2xl font-bold font-mono text-amber-300">zì</span>
+                            <button onclick="playAudioModal()" class="p-1.5 bg-red-700/80 hover:bg-red-600 rounded-full text-white transition shadow" title="Écouter la prononciation">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            </button>
+                        </div>
+                        <h3 id="modalMeaningFr" class="text-lg font-semibold text-white/95 mt-1">Signification</h3>
+                        <div class="mt-2 text-xs text-red-200 flex items-center gap-2">
+                            <span class="bg-red-900/80 px-2 py-0.5 rounded border border-red-700/50" id="modalRadicalTag">Radical: 人</span>
+                            <span class="bg-red-900/80 px-2 py-0.5 rounded border border-red-700/50" id="modalStrokesTag">Traits: 6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+                <!-- Radical Context Explanation -->
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600">
+                    <span class="font-bold text-red-800 uppercase tracking-wider block mb-1">💡 Rôle du Radical</span>
+                    <span id="modalRadicalDetail">Description de la clé du caractère.</span>
+                </div>
+
+                <!-- Word Combinations -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Combinaisons de mots courantes</h4>
+                    <div id="modalCombosContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Example Sentence -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Exemple en contexte réel</h4>
+                    <div class="bg-amber-50/70 border border-amber-200/80 p-4 rounded-xl relative">
+                        <p id="modalSentZh" class="font-kaiti text-xl font-bold text-slate-800 tracking-wide">
+                            中文句子
+                        </p>
+                        <p id="modalSentPy" class="font-mono text-xs text-amber-800 mt-1">
+                            zhōng wén jù zi
+                        </p>
+                        <p id="modalSentFr" class="text-sm text-slate-600 italic mt-2 pt-2 border-t border-amber-200/50">
+                            Traduction en français de la phrase exemple.
+                        </p>
+                        <button onclick="playSentenceAudioModal()" class="mt-3 text-xs text-red-700 font-semibold hover:text-red-900 flex items-center gap-1 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Écouter la phrase entière
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-100 px-6 py-3 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
+                <span>Cliquez à l'extérieur pour fermer</span>
+                <button onclick="closeModal()" class="px-4 py-1.5 bg-slate-800 text-white rounded-lg font-medium hover:bg-slate-700 transition">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-slate-400 py-8 border-t border-stone-800 mt-auto text-xs">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-mono text-amber-400">100 Caractères Chinois Fondamentaux — Module de Référence & d'Apprentissage KaiTi (楷体)</p>
+            <p class="text-slate-500">Conçu pour l'apprentissage du vocabulaire HSK avec prononciation audio, pinyin, radicaux et phrases contextuelles.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Engine -->
+    <script>
+        // Global state
+        let isKaiTiFont = true;
+        let activeModalChar = null;
+
+        // Complete database of the 100 characters from the user's provided list/image
+        const RADICAL_GROUPS = [
+            {
+                id: "ren",
+                radical: "人 / 亻",
+                name: "L'Être Humain & Relations",
+                specialty: "Représente la stature humaine, les personnes, les pronoms personnels et les activités ou relations sociales.",
+                characters: [
+                    {
+                        char: "人", pinyin: "rén", meaning: "Personne, humain", strokes: 2,
+                        combos: [{w: "中国人", py: "zhōngguó rén", m: "Chinois (personne)"}, {w: "别人", py: "biéren", m: "Autrui / les autres"}],
+                        sentence: { zh: "这里有很多中国人。", py: "Zhèlǐ yǒu hěnduō zhōngguó rén.", fr: "Il y a beaucoup de Chinois ici." }
+                    },
+                    {
+                        char: "他", pinyin: "tā", meaning: "Il, lui", strokes: 5,
+                        combos: [{w: "他们", py: "tāmen", m: "Ils / eux"}, {w: "其他", py: "qítā", m: "Autre / divers"}],
+                        sentence: { zh: "他是我的好朋友。", py: "Tā shì wǒ de hǎo péngyou.", fr: "Il est mon bon ami." }
+                    },
+                    {
+                        char: "你", pinyin: "nǐ", meaning: "Tu, toi", strokes: 7,
+                        combos: [{w: "你好", py: "nǐ hǎo", m: "Bonjour"}, {w: "你们", py: "nǐmen", m: "Vous (pluriel)"}],
+                        sentence: { zh: "你今天身体好吗？", py: "Nǐ jīntiān shēntǐ hǎo ma?", fr: "Comment vas-tu aujourd'hui ?" }
+                    },
+                    {
+                        char: "们", pinyin: "men", meaning: "Marque du pluriel humain", strokes: 5,
+                        combos: [{w: "我们", py: "wǒmen", m: "Nous"}, {w: "同学们", py: "tóngxuémen", m: "Les camarades"}],
+                        sentence: { zh: "同学们正在教室里学习。", py: "Tóngxuémen zhèngzài jiàoshì lǐ xuéxí.", fr: "Les étudiants étudient dans la classe." }
+                    },
+                    {
+                        char: "作", pinyin: "zuò", meaning: "Faire, travailler, créer", strokes: 7,
+                        combos: [{w: "工作", py: "gōngzuò", m: "Travail / travailler"}, {w: "作业", py: "zuòyè", m: "Devoirs"}],
+                        sentence: { zh: "我在一家公司工作。", py: "Wǒ zài yìjiā gōngsī gōngzuò.", fr: "Je travaille dans une entreprise." }
+                    },
+                    {
+                        char: "但", pinyin: "dàn", meaning: "Mais, cependant", strokes: 7,
+                        combos: [{w: "但是", py: "dànshì", m: "Mais"}, {w: "不但", py: "búdàn", m: "Non seulement"}],
+                        sentence: { zh: "虽然累，但是很值得。", py: "Suīrán lèi, dànshì hěn zhídé.", fr: "Bien que ce soit fatiguant, cela en vaut la peine." }
+                    },
+                    {
+                        char: "从", pinyin: "cóng", meaning: "Depuis, suivre", strokes: 4,
+                        combos: [{w: "从不", py: "cóngbù", m: "Jamais"}, {w: "从前", py: "cóngqián", m: "Autrefois"}],
+                        sentence: { zh: "从今天开始努力学中文。", py: "Cóng jīntiān kāishǐ nǔlì xué zhōngwén.", fr: "À partir d'aujourd'hui, j'étudie le chinois dur." }
+                    },
+                    {
+                        char: "会", pinyin: "huì", meaning: "Savoir faire, réunion, pouvoir", strokes: 6,
+                        combos: [{w: "开会", py: "kāihuì", m: "Faire une réunion"}, {w: "学会", py: "xuéhuì", m: "Apprendre à"}],
+                        sentence: { zh: "我会说一点中文。", py: "Wǒ huì shuō yìdiǎn zhōngwén.", fr: "Je sais parler un peu chinois." }
+                    },
+                    {
+                        char: "个", pinyin: "gè", meaning: "Classificateur général", strokes: 3,
+                        combos: [{w: "一个人", py: "yí gè rén", m: "Une personne"}, {w: "这个", py: "zhè ge", m: "Celui-ci"}],
+                        sentence: { zh: "我买了一个很大的苹果。", py: "Wǒ mǎi le yí gè hěn dà de píngguǒ.", fr: "J'ai acheté une très grande pomme." }
+                    },
+                    {
+                        char: "以", pinyin: "yǐ", meaning: "Selon, au moyen de, afin de", strokes: 4,
+                        combos: [{w: "以后", py: "yǐhòu", m: "Après / plus tard"}, {w: "可以", py: "kěyǐ", m: "Pouvoir / être autorisé"}],
+                        sentence: { zh: "以后我想去中国旅游。", py: "Yǐhòu wǒ xiǎng qù zhōngguó lǚyóu.", fr: "Plus tard, je veux aller voyager en Chine." }
+                    }
+                ]
+            },
+            {
+                id: "nv",
+                radical: "女",
+                name: "La Femme & Harmonie Affective",
+                specialty: "Lié à la gent féminine, à la famille, aux relations personnelles et à la beauté.",
+                characters: [
+                    {
+                        char: "她", pinyin: "tā", meaning: "Elle, la", strokes: 6,
+                        combos: [{w: "她们", py: "tāmen", m: "Elles"}],
+                        sentence: { zh: "她是我的汉语老师。", py: "Tā shì wǒ de hànyǔ lǎoshī.", fr: "Elle est mon professeur de chinois." }
+                    },
+                    {
+                        char: "好", pinyin: "hǎo", meaning: "Bon, bien, parfait", strokes: 6,
+                        combos: [{w: "好看", py: "hǎokàn", m: "Joli / beau"}, {w: "好吃", py: "hǎochī", m: "Délicieux"}],
+                        sentence: { zh: "今天天气非常好。", py: "Jīntiān tiānqì fēicháng hǎo.", fr: "Le temps est très bon aujourd'hui." }
+                    },
+                    {
+                        char: "如", pinyin: "rú", meaning: "Comme, si, ressembler", strokes: 6,
+                        combos: [{w: "如果", py: "rúguǒ", m: "Si (condition)"}, {w: "如何", py: "rúhé", m: "Comment"}],
+                        sentence: { zh: "如果明天下雨，我们就不去。", py: "Rúguǒ míngtiān xià yǔ, wǒmen jiù bù qù.", fr: "S'il pleut demain, nous n'irons pas." }
+                    }
+                ]
+            },
+            {
+                id: "xin",
+                radical: "心 / 忄",
+                name: "Le Cœur, la Pensée & l'Esprit",
+                specialty: "Incarne le cœur physique ainsi que la vie affective, les sentiments, pensées et désirs.",
+                characters: [
+                    {
+                        char: "心", pinyin: "xīn", meaning: "Cœur, esprit, sentiment", strokes: 4,
+                        combos: [{w: "开心", py: "kāixīn", m: "Joyeux / content"}, {w: "心理", py: "xīnlǐ", m: "Psychologie / mental"}],
+                        sentence: { zh: "与你相见我感到很高兴和开心。", py: "Yǔ nǐ xiāngjiàn wǒ gǎndào hěn gāoxìng hé kāixīn.", fr: "Je me sens très heureux de te voir." }
+                    },
+                    {
+                        char: "想", pinyin: "xiǎng", meaning: "Penser, vouloir, manquer", strokes: 13,
+                        combos: [{w: "想法", py: "xiǎngfǎ", m: "Idée / avis"}, {w: "想要", py: "xiǎngyào", m: "Vouloir"}],
+                        sentence: { zh: "我想喝一杯热水。", py: "Wǒ xiǎng hē yì bēi rè shuǐ.", fr: "Je veux boire un verre d'eau chaude." }
+                    }
+                ]
+            },
+            {
+                id: "kou",
+                radical: "口",
+                name: "La Bouche, la Parole & les Ouvertures",
+                specialty: "Designates de la bouche, des ouvertures, des paroles, des récipients et des relations logiques.",
+                characters: [
+                    {
+                        char: "和", pinyin: "hé", meaning: "Et, avec, paix", strokes: 8,
+                        combos: [{w: "和平", py: "hépíng", m: "Paix"}, {w: "和好", py: "héhǎo", m: "Se réconcilier"}],
+                        sentence: { zh: "我和他是多年好友。", py: "Wǒ hé tā shì duōnián hǎoyǒu.", fr: "Lui et moi sommes amis depuis de nombreuses années." }
+                    },
+                    {
+                        char: "只", pinyin: "zhǐ", meaning: "Seulement, uniquement", strokes: 5,
+                        combos: [{w: "只要", py: "zhǐyào", m: "Tant que"}, {w: "只有", py: "zhǐyǒu", m: "Seulement / n'avoir que"}],
+                        sentence: { zh: "我只有半个小时的时间。", py: "Wǒ zhǐyǒu bàn gè xiǎoshí de shíjiān.", fr: "Je n'ai que 30 minutes de temps." }
+                    },
+                    {
+                        char: "可", pinyin: "kě", meaning: "Pouvoir, possible, approuver", strokes: 5,
+                        combos: [{w: "可以", py: "kěyǐ", m: "Pouvoir / permis"}, {w: "可能", py: "kěnéng", m: "Possible / probablement"}],
+                        sentence: { zh: "我可以用一下你的笔吗？", py: "Wǒ kěyǐ yòng yíxià nǐ de bǐ ma?", fr: "Puis-je utiliser ton stylo un instant ?" }
+                    },
+                    {
+                        char: "同", pinyin: "tóng", meaning: "Même, similaire, ensemble", strokes: 6,
+                        combos: [{w: "同学", py: "tóngxué", m: "Camarade de classe"}, {w: "同意", py: "tóngyì", m: "Être d'accord"}],
+                        sentence: { zh: "我完全同意你的看法。", py: "Wǒ wánquán tóngyì nǐ de kànfǎ.", fr: "Je suis entièrement d'accord avec ton avis." }
+                    },
+                    {
+                        char: "因", pinyin: "yīn", meaning: "Cause, raison, car", strokes: 6,
+                        combos: [{w: "因为", py: "yīnwèi", m: "Parce que"}, {w: "原因", py: "yuányīn", m: "Raison / motif"}],
+                        sentence: { zh: "因为下雨，所以我没出门。", py: "Yīnwèi xià yǔ, suǒyǐ wǒ méi chūmén.", fr: "Parce qu'il pleuvait, je ne suis pas sorti." }
+                    }
+                ]
+            },
+            {
+                id: "yan",
+                radical: "讠 / 言",
+                name: "La Parole & la Communication",
+                specialty: "Représente le discours, le langage, l'expression orale ou écrite, et l'explication.",
+                characters: [
+                    {
+                        char: "说", pinyin: "shuō", meaning: "Parler, dire", strokes: 9,
+                        combos: [{w: "说话", py: "shuōhuà", m: "Parler"}, {w: "说明", py: "shuōmíng", m: "Expliquer / manuel"}],
+                        sentence: { zh: "请您说得慢一点。", py: "Qǐng nín shuō de màn yìdiǎn.", fr: "S'il vous plaît, parlez un peu plus lentement." }
+                    }
+                ]
+            },
+            {
+                id: "ri_mu",
+                radical: "日 / 目",
+                name: "Le Soleil, l'Œil & la Temporel",
+                specialty: "Formes liées à la lumière, à la mesure du temps (日) ou à la vision et à l'observation (目).",
+                characters: [
+                    {
+                        char: "时", pinyin: "shí", meaning: "Temps, heure, moment", strokes: 7,
+                        combos: [{w: "时间", py: "shíjiān", m: "Temps"}, {w: "时候", py: "shíhou", m: "Moment / quand"}],
+                        sentence: { zh: "你什么时候有空？", py: "Nǐ shénme shíhou yǒu kòng?", fr: "Quand as-tu du temps libre ?" }
+                    },
+                    {
+                        char: "是", pinyin: "shì", meaning: "Être, oui, affirmer", strokes: 9,
+                        combos: [{w: "但是", py: "dànshì", m: "Mais"}, {w: "总是", py: "zǒngshì", m: "Toujours"}],
+                        sentence: { zh: "我是一名语言学生。", py: "Wǒ shì yì míng yǔyán xuésheng.", fr: "Je suis un étudiant en langues." }
+                    },
+                    {
+                        char: "看", pinyin: "kàn", meaning: "Regarder, voir, lire", strokes: 9,
+                        combos: [{w: "看见", py: "kànjiàn", m: "Apercevoir / voir"}, {w: "看书", py: "kàn shū", m: "Lire un livre"}],
+                        sentence: { zh: "我在看一本有趣的中文书。", py: "Wǒ zài kàn yì běn yǒuqù de zhōngwén shū.", fr: "Je lis un livre de chinois intéressant." }
+                    }
+                ]
+            },
+            {
+                id: "shui",
+                radical: "氵 / 水",
+                name: "L'Eau & l'Élément Liquide",
+                specialty: "Désigne la présence d'eau, les liquides, la fluidité, mais aussi la loi et l'absence.",
+                characters: [
+                    {
+                        char: "法", pinyin: "fǎ", meaning: "Loi, méthode, France", strokes: 8,
+                        combos: [{w: "法国", py: "fǎguó", m: "La France"}, {w: "方法", py: "fāngfǎ", m: "Méthode"}],
+                        sentence: { zh: "这个解决办法非常科学。", py: "Zhè ge jiějué bànfǎ fēicháng kēxué.", fr: "Cette méthode de résolution est très scientifique." }
+                    },
+                    {
+                        char: "没", pinyin: "méi", meaning: "Négation du passé / ne pas avoir", strokes: 7,
+                        combos: [{w: "没有", py: "méiyǒu", m: "Ne pas avoir"}, {w: "关系/没关系", py: "méi guānxi", m: "Ce n'est pas grave"}],
+                        sentence: { zh: "我没听到你的声音。", py: "Wǒ méi tīngdào nǐ de shēngyīn.", fr: "Je n'ai pas entendu ta voix." }
+                    }
+                ]
+            },
+            {
+                id: "tu",
+                radical: "土",
+                name: "La Terre & le Sol",
+                specialty: "Touche au terrain, à l'emplacement, au sol, aux constructions et à la localisation.",
+                characters: [
+                    {
+                        char: "在", pinyin: "zài", meaning: "Être à, se trouver, en train de", strokes: 6,
+                        combos: [{w: "正在", py: "zhèngzài", m: "En train de"}, {w: "在家", py: "zài jiā", m: "À la maison"}],
+                        sentence: { zh: "我现于图书馆学习在看书。", py: "Wǒ xiàn zài túshūguǎn xuéxí kàn shū.", fr: "Je suis actuellement à la bibliothèque en train de lire." }
+                    },
+                    {
+                        char: "地", pinyin: "dì / de", meaning: "Terre, sol / particule adverbiale", strokes: 6,
+                        combos: [{w: "地方", py: "dìfang", m: "Endroit / lieu"}, {w: "高兴地", py: "gāoxìng de", m: "Joyeusement"}],
+                        sentence: { zh: "这个地方的环境非常优雅。", py: "Zhè ge dìfang de huánjìng fēicháng yōuyǎ.", fr: "L'environnement de cet endroit est très élégant." }
+                    }
+                ]
+            },
+            {
+                id: "mu",
+                radical: "木",
+                name: "L'Arbre, le Bois & les Objets",
+                specialty: "Lié aux végétaux, au bois, aux arbres, aux livres et à la structure des objets.",
+                characters: [
+                    {
+                        char: "样", pinyin: "yàng", meaning: "Forme, apparence, modèle", strokes: 10,
+                        combos: [{w: "这样", py: "zhèyàng", m: "Ainsi / comme ceci"}, {w: "样子", py: "yàngzi", m: "Apparence"}],
+                        sentence: { zh: "原来事实是这样！", py: "Yuánlái shìshí shì zhèyàng!", fr: "C'est donc ainsi qu'était la réalité !" }
+                    },
+                    {
+                        char: "本", pinyin: "běn", meaning: "Racine, origine, classificateur de livres", strokes: 5,
+                        combos: [{w: "书本", py: "shūběn", m: "Livre"}, {w: "本来", py: "běnlái", m: "À l'origine"}],
+                        sentence: { zh: "这本词典对我很有用。", py: "Zhè běn cídiǎn duì wǒ hěn yǒuyòng.", fr: "Ce dictionnaire m'est très utile." }
+                    }
+                ]
+            },
+            {
+                id: "chuo",
+                radical: "辶 (辵)",
+                name: "Le Mouvement, le Cheminement & le Temps",
+                specialty: "Formé par un pied en marche. Évoque les déplacements, la trajectoire, la poursuite et le temps.",
+                characters: [
+                    {
+                        char: "这", pinyin: "zhè", meaning: "Ce, ceci, cet", strokes: 7,
+                        combos: [{w: "这个", py: "zhè ge", m: "Celui-ci"}, {w: "这里", py: "zhèlǐ", m: "Ici"}],
+                        sentence: { zh: "这个建议听起来非常不错。", py: "Zhè ge jiànyì tīng qǐlái fēicháng búcuò.", fr: "Cette suggestion a l'air très bonne." }
+                    },
+                    {
+                        char: "过", pinyin: "guò", meaning: "Passer, traverser, particule d'expérience", strokes: 6,
+                        combos: [{w: "过去", py: "guòqù", m: "Passé"}, {w: "经过", py: "jīngguò", m: "Passer par"}],
+                        sentence: { zh: "你去过中国长城吗？", py: "Nǐ qù guò zhōngguó chángchéng ma?", fr: "Es-tu déjà allé sur la Grande Muraille de Chine ?" }
+                    },
+                    {
+                        char: "道", pinyin: "dào", meaning: "Voie, chemin, dire, principe", strokes: 12,
+                        combos: [{w: "知道", py: "zhīdào", m: "Savoir / connaître"}, {w: "道理", py: "dàolǐ", m: "Raison / logique"}],
+                        sentence: { zh: "我知道这个问题的答案。", py: "Wǒ zhīdào zhè ge wèntí de dá'àn.", fr: "Je connais la réponse à cette question." }
+                    },
+                    {
+                        char: "进", pinyin: "jìn", meaning: "Entrer, avancer, progresser", strokes: 7,
+                        combos: [{w: "进入", py: "jìnrù", m: "Entrer dans"}, {w: "进步", py: "jìnbù", m: "Progrès / progresser"}],
+                        sentence: { zh: "请进，请坐！", py: "Qǐng jìn, qǐng zuò!", fr: "Entrez s'il vous plaît, asseyez-vous !" }
+                    },
+                    {
+                        char: "还", pinyin: "hái", meaning: "Encore, aussi, toujours", strokes: 7,
+                        combos: [{w: "还有", py: "háiyǒu", m: "En plus / et aussi"}, {w: "还是", py: "háishì", m: "Ou bien / toujours"}],
+                        sentence: { zh: "我还有一个小问题。", py: "Wǒ hái yǒu yí gè xiǎo wèntí.", fr: "J'ai encore une petite question." }
+                    }
+                ]
+            },
+            {
+                id: "chi_zou",
+                radical: "彳 / 走",
+                name: "Le Pas, la Marche & l'Élan",
+                specialty: "Indique le déplacement, la marche pas à pas, la mise en mouvement ou le résultat d'une action.",
+                characters: [
+                    {
+                        char: "行", pinyin: "xíng", meaning: "Marcher, capable, d'accord", strokes: 6,
+                        combos: [{w: "行为", py: "xíngwéi", m: "Comportement"}, {w: "行人", py: "xíngrén", m: "Piéton"}],
+                        sentence: { zh: "这样安排你看行不行？", py: "Zhèyàng ānpái nǐ kàn xíng bù xíng?", fr: "Dis-moi si cet arrangement te convient ?" }
+                    },
+                    {
+                        char: "得", pinyin: "dé / de", meaning: "Obtenir / particule d'appréciation", strokes: 11,
+                        combos: [{w: "得到", py: "dédào", m: "Obtenir"}, {w: "做得好", py: "zuò de hǎo", m: "Bien exécuté"}],
+                        sentence: { zh: "你的汉语说得真流利。", py: "Nǐ de hànyǔ shuō de zhēn liúlì.", fr: "Tu parles chinois vraiment couramment." }
+                    },
+                    {
+                        char: "起", pinyin: "qǐ", meaning: "Se lever, commencer, surgir", strokes: 10,
+                        combos: [{w: "起来", py: "qǐlái", m: "Se lever / commencer à"}, {w: "一起来", py: "yìqǐ lái", m: "Ensemble"}],
+                        sentence: { zh: "我们一起努力把工作做好。", py: "Wǒmen yìqǐ nǔlì bǎ gōngzuò zuò hǎo.", fr: "Travaillons ensemble dur pour bien accomplir le travail." }
+                    }
+                ]
+            },
+            {
+                id: "mian_guo",
+                radical: "宀 / 囗 / 广",
+                name: "Le Toit, l'Abri & la Structure",
+                specialty: "Évoque le foyer, la maison, les bâtiments publics ou les frontières fermées d'une nation.",
+                characters: [
+                    {
+                        char: "家", pinyin: "jiā", meaning: "Maison, famille, spécialiste", strokes: 10,
+                        combos: [{w: "国家", py: "guójiā", m: "Pays / patrie"}, {w: "大家", py: "dàjiā", m: "Tout le monde"}],
+                        sentence: { zh: "欢迎到我家来做客。", py: "Huānyíng dào wǒ jiā lái zuòkè.", fr: "Bienvenue chez moi pour être mon invité." }
+                    },
+                    {
+                        char: "定", pinyin: "dìng", meaning: "Fixer, décider, certain", strokes: 8,
+                        combos: [{w: "一定", py: "yídìng", m: "Certainement"}, {w: "决定", py: "juédìng", m: "Décider / décision"}],
+                        sentence: { zh: "明天我们一定会准时到达。", py: "Míngtiān wǒmen yídìng huì zhǔnshí dàodá.", fr: "Demain nous arriverons certainement à l'heure." }
+                    },
+                    {
+                        char: "所", pinyin: "suǒ", meaning: "Endroit, ce que, classificateur", strokes: 8,
+                        combos: [{w: "所以", py: "suǒyǐ", m: "C'est pourquoi"}, {w: "所有", py: "suǒyǒu", m: "Tous / la totalité"}],
+                        sentence: { zh: "所以我们要认真对待每一个细节。", py: "Suǒyǐ wǒmen yào rènzhēn duìdài měi yí gè xìjié.", fr: "C'est pourquoi nous devons traiter chaque détail sérieusement." }
+                    },
+                    {
+                        char: "国", pinyin: "guó", meaning: "Pays, nation, état", strokes: 8,
+                        combos: [{w: "国家", py: "guójiā", m: "Pays"}, {w: "外国", py: "wàiguó", m: "Pays étranger"}],
+                        sentence: { zh: "中国有着悠久的历史。", py: "Zhōngguó yǒuzhe yōujiǔ de lìshǐ.", fr: "La Chine a une histoire séculaire." }
+                    },
+                    {
+                        char: "实", pinyin: "shí", meaning: "Réel, vrai, fruit, concret", strokes: 8,
+                        combos: [{w: "其实", py: "qíshí", m: "En fait / en réalité"}, {w: "事实", py: "shìshí", m: "Un fait"}],
+                        sentence: { zh: "其实这个问题并不难解决。", py: "Qíshí zhè ge wèntí bìng bù nán jiějué.", fr: "En fait, ce problème n'est pas difficile à résoudre." }
+                    }
+                ]
+            },
+            {
+                id: "fu_dao",
+                radical: "阝 / 刀 / 刂",
+                name: "Les Territoires & le Tranchant",
+                specialty: "La colline/ville (阝) désigne la répartition administrative. Le couteau (刀/刂) désigne la division et la coupe.",
+                characters: [
+                    {
+                        char: "那", pinyin: "nà", meaning: "Cela, ce, celui-là", strokes: 6,
+                        combos: [{w: "那个", py: "nà ge", m: "Celui-là"}, {w: "那里", py: "nàlǐ", m: "Là-bas"}],
+                        sentence: { zh: "那是一幢非常漂亮的高楼。", py: "Nà shì yì zhuàng fēicháng piàoliang de gāolóu.", fr: "C'est un très bel immeuble là-bas." }
+                    },
+                    {
+                        char: "都", pinyin: "dōu", meaning: "Tous, tout, capitale", strokes: 10,
+                        combos: [{w: "首都", py: "shǒudū", m: "Capitale"}, {w: "都有", py: "dōu yǒu", m: "Tous possèdent"}],
+                        sentence: { zh: "我们都是学习中文的学生。", py: "Wǒmen dōu shì xuéxí zhōngwén de xuésheng.", fr: "Nous sommes tous des étudiants apprenant le chinois." }
+                    },
+                    {
+                        char: "部", pinyin: "bù", meaning: "Partie, département, section", strokes: 11,
+                        combos: [{w: "部分", py: "bùfen", m: "Une partie"}, {w: "全部", py: "quánbù", m: "La totalité"}],
+                        sentence: { zh: "这只是项目的一部分。", py: "Zhè zhǐshì xiàngmù de yí bùfen.", fr: "Ce n'est qu'une partie du projet." }
+                    },
+                    {
+                        char: "到", pinyin: "dào", meaning: "Arriver, atteindre, jusqu'à", strokes: 8,
+                        combos: [{w: "到达", py: "dàodá", m: "Arriver à"}, {w: "得到", py: "dédào", m: "Obtenir"}],
+                        sentence: { zh: "飞机已经安全到达北京。", py: "Fēijī yǐjīng ānquán dàodá běijīng.", fr: "L'avion est déjà bien arrivé à Pékin." }
+                    },
+                    {
+                        char: "分", pinyin: "fēn", meaning: "Diviser, minute, partie, point", strokes: 4,
+                        combos: [{w: "分钟", py: "fēnzhōng", m: "Minute"}, {w: "分开", py: "fēnkāi", m: "Séparer"}],
+                        sentence: { zh: "请再等我五分钟。", py: "Qǐng zài děng wǒ wǔ fēnzhōng.", fr: "Veuillez m'attendre encore cinq minutes." }
+                    }
+                ]
+            },
+            {
+                id: "yu_wang",
+                radical: "玉 / 王 / 白",
+                name: "Le Jade, la Noblesse & la Clarté",
+                specialty: "Symbole de jade pur (玉), de direction royale et de clarté fondamentale (白).",
+                characters: [
+                    {
+                        char: "理", pinyin: "lǐ", meaning: "Raison, logique, gérer", strokes: 11,
+                        combos: [{w: "理解", py: "lǐjiě", m: "Comprendre"}, {w: "道理", py: "dàolǐ", m: "Raison / logique"}],
+                        sentence: { zh: "我很能理解你现在的感受。", py: "Wǒ hěn néng lǐjiě nǐ xiànzài de gǎnshòu.", fr: "Je peux très bien comprendre ce que tu ressens." }
+                    },
+                    {
+                        char: "现", pinyin: "xiàn", meaning: "Apparaître, actuel, présent", strokes: 8,
+                        combos: [{w: "现在", py: "xiànzài", m: "Maintenant"}, {w: "发现", py: "fāxiàn", m: "Découvrir"}],
+                        sentence: { zh: "现在几点了？", py: "Xiànzài jǐ diǎn le?", fr: "Quelle heure est-il maintenant ?" }
+                    },
+                    {
+                        char: "主", pinyin: "zhǔ", meaning: "Maître, principal, hôte", strokes: 5,
+                        combos: [{w: "主人", py: "zhǔrén", m: "Maître / hôte"}, {w: "主要", py: "zhǔyào", m: "Principal"}],
+                        sentence: { zh: "这是我们今天的主要任务。", py: "Zhè shì wǒmen jīntiān de zhǔyào rènwu.", fr: "C'est notre tâche principale d'aujourd'hui." }
+                    },
+                    {
+                        char: "的", pinyin: "de", meaning: "Particule de possession ou description", strokes: 8,
+                        combos: [{w: "我的", py: "wǒ de", m: "Mon / ma / mes"}, {w: "好的", py: "hǎo de", m: "D'accord / très bien"}],
+                        sentence: { zh: "这是我的中文老师赠送的书。", py: "Zhè shì wǒ de zhōngwén lǎoshī zèngsòng de shū.", fr: "C'est le livre offert par mon professeur de chinois." }
+                    }
+                ]
+            },
+            {
+                id: "da_xiao_yi",
+                radical: "大 / 小 / 一",
+                name: "Les Formes, Grandeurs & Unités Base",
+                specialty: "Consacré aux notions de grande taille (大), de petitesse (小) et d'unité première (一).",
+                characters: [
+                    {
+                        char: "大", pinyin: "dà", meaning: "Grand, important", strokes: 3,
+                        combos: [{w: "大家", py: "dàjiā", m: "Tout le monde"}, {w: "大学", py: "dàxué", m: "Université"}],
+                        sentence: { zh: "请大家安静，准备开会。", py: "Qǐng dàjiā ānjìng, zhǔnbèi kāihuì.", fr: "Silence s'il vous plaît tout le monde, préparons la réunion." }
+                    },
+                    {
+                        char: "天", pinyin: "tiān", meaning: "Ciel, jour, temps", strokes: 4,
+                        combos: [{w: "今天", py: "jīntiān", m: "Aujourd'hui"}, {w: "天气", py: "tiānqì", m: "La météo"}],
+                        sentence: { zh: "今天阳光明媚，天色很好。", py: "Jīntiān yángguāng míngmèi, tiānsè hěn hǎo.", fr: "Aujourd'hui est très ensoleillé, le temps est magnifique." }
+                    },
+                    {
+                        char: "小", pinyin: "xiǎo", meaning: "Petit, jeune", strokes: 3,
+                        combos: [{w: "小孩", py: "xiǎohái", m: "Enfant"}, {w: "小学", py: "xiǎoxué", m: "École primaire"}],
+                        sentence: { zh: "那个小女孩非常可爱。", py: "Nà ge xiǎo nǚhái fēicháng kě'ài.", fr: "Cette petite fille est vraiment très mignonne." }
+                    },
+                    {
+                        char: "一", pinyin: "yī", meaning: "Un, premier, unique", strokes: 1,
+                        combos: [{w: "一起", py: "yìqǐ", m: "Ensemble"}, {w: "一样", py: "yíyàng", m: "Pareil / identique"}],
+                        sentence: { zh: "我们拥有一样的观点。", py: "Wǒmen yōngyǒu yíyàng de guāndiǎn.", fr: "Nous possédons les mêmes points de vue." }
+                    },
+                    {
+                        char: "下", pinyin: "xià", meaning: "En bas, sous, descendre", strokes: 3,
+                        combos: [{w: "下午", py: "xiàwǔ", m: "Après-midi"}, {w: "一下", py: "yíxià", m: "Un moment"}],
+                        sentence: { zh: "我们今天下午去图书馆。", py: "Wǒmen jīntiān xiàwǔ qù túshūguǎn.", fr: "Nous allons à la bibliothèque cet après-midi." }
+                    },
+                    {
+                        char: "上", pinyin: "shàng", meaning: "En haut, sur, monter", strokes: 3,
+                        combos: [{w: "上班", py: "shàngbān", m: "Aller au travail"}, {w: "上网", py: "shàngwǎng", m: "Naviguer sur le web"}],
+                        sentence: { zh: "桌子上放着很多书。", py: "Zhuōzi shàng fàngzhe hěnduō shū.", fr: "Beaucoup de livres sont posés sur la table." }
+                    }
+                ]
+            },
+            {
+                id: "zi_he_sheng",
+                radical: "子 / 禾 / 生",
+                name: "La Vie, la Jeunesse & la Culture",
+                specialty: "Évoque l'enfantement (子), la pousse des céréales (禾) et la naissance vivante (生).",
+                characters: [
+                    {
+                        char: "子", pinyin: "zi", meaning: "Enfant, fils, suffixe nominal", strokes: 3,
+                        combos: [{w: "孩子", py: "háizi", m: "Enfant"}, {w: "房子", py: "fángzi", m: "Maison / appartement"}],
+                        sentence: { zh: "孩子们正在公园里高兴地玩耍。", py: "Háizimen zhèngzài gōngyuán lǐ gāoxìng de wánshuǎ.", fr: "Les enfants jouent joyeusement dans le parc." }
+                    },
+                    {
+                        char: "学", pinyin: "xué", meaning: "Étudier, apprendre, science", strokes: 8,
+                        combos: [{w: "学习", py: "xuéxí", m: "Étudier / apprentissage"}, {w: "学生", py: "xuésheng", m: "Élève / étudiant"}],
+                        sentence: { zh: "我在大学里学习中国历史。", py: "Wǒ zài dàxué lǐ xuéxí zhōngguó lìshǐ.", fr: "J'étudie l'histoire de la Chine à l'université." }
+                    },
+                    {
+                        char: "种", pinyin: "zhǒng / zhòng", meaning: "Espèce, type / planter", strokes: 9,
+                        combos: [{w: "某种", py: "mǒu zhǒng", m: "Une certaine espèce"}, {w: "种子", py: "zhǒngzi", m: "Graine"}],
+                        sentence: { zh: "这是一种非常特殊的方法。", py: "Zhè shì yì zhǒng fēicháng tèshū de fāngfǎ.", fr: "C'est une méthode extrêmement particulière." }
+                    },
+                    {
+                        char: "生", pinyin: "shēng", meaning: "Naître, vie, élève", strokes: 5,
+                        combos: [{w: "生活", py: "shēnghuó", m: "La vie / vivre"}, {w: "学生", py: "xuésheng", m: "Étudiant"}],
+                        sentence: { zh: "大学生的生活非常充实。", py: "Dàxuésheng de shēnghuó fēicháng chōngshí.", fr: "La vie des étudiants universitaires est très riche." }
+                    }
+                ]
+            },
+            {
+                id: "si_li",
+                radical: "纟 / 力 / 夕",
+                name: "Les Liens, la Force & la Continuité",
+                specialty: "La soie tressée (纟) symbolise le lien. La force (力) l'effort. Le soir (夕) le temps accumulé.",
+                characters: [
+                    {
+                        char: "经", pinyin: "jīng", meaning: "Passer par, classique, régulier", strokes: 8,
+                        combos: [{w: "经常", py: "jīngcháng", m: "Souvent"}, {w: "经过", py: "jīngguò", m: "Traverser / déroulement"}],
+                        sentence: { zh: "我经常去那家书店买书。", py: "Wǒ jīngcháng qù nà jiā shūdiàn mǎi shū.", fr: "Je vais souvent acheter des livres dans cette librairie." }
+                    },
+                    {
+                        char: "动", pinyin: "dòng", meaning: "Bouger, action, déplacer", strokes: 6,
+                        combos: [{w: "运动", py: "yùndòng", m: "Sport / bouger"}, {w: "活动", py: "huódòng", m: "Activité"}],
+                        sentence: { zh: "多做运动对身体健康有好处。", py: "Duō zuò yùndòng duì shēntǐ jiànkāng yǒu hǎochu.", fr: "Faire beaucoup de sport est bénéfique pour la santé." }
+                    },
+                    {
+                        char: "多", pinyin: "duō", meaning: "Beaucoup, nombreux", strokes: 6,
+                        combos: [{w: "多少", py: "duōshao", m: "Combien"}, {w: "很多", py: "hěn duō", m: "Beaucoup de"}],
+                        sentence: { zh: "这本词典里有很多有用的例句。", py: "Zhè běn cídiǎn lǐ yǒu hěnduō yǒuyòng de lìjù.", fr: "Ce dictionnaire contient beaucoup d'exemples utiles." }
+                    }
+                ]
+            },
+            {
+                id: "autonomes_1",
+                radical: "核心虚词与辅助词 (Particules & Structure Grammaticale)",
+                name: "Particules Grammaticales & Structurantes",
+                specialty: "Mots grammaticaux essentiels en chinois qui lient les propositions, marquent le temps ou le doute.",
+                characters: [
+                    {
+                        char: "了", pinyin: "le", meaning: "Particule d'accompli ou de changement d'état", strokes: 2,
+                        combos: [{w: "好了", py: "hǎo le", m: "C'est bon / terminé"}, {w: "太好了", py: "tài hǎo le", m: "Trop bien !"}],
+                        sentence: { zh: "我已经写完作业了。", py: "Wǒ yǐjīng xiě wán zuòyè le.", fr: "J'ai déjà fini de faire mes devoirs." }
+                    },
+                    {
+                        char: "也", pinyin: "yě", meaning: "Aussi, également", strokes: 3,
+                        combos: [{w: "也是", py: "yě shì", m: "Aussi être"}, {w: "也可以", py: "yě kěyǐ", m: "Peut aussi"}],
+                        sentence: { zh: "我也是一名汉语学习者。", py: "Wǒ yě shì yì míng hànyǔ xuéxízhě.", fr: "Je suis moi aussi un apprenant du chinois." }
+                    },
+                    {
+                        char: "么", pinyin: "me", meaning: "Suffixe interrogatif / particule", strokes: 3,
+                        combos: [{w: "什么", py: "shénme", m: "Quoi / quel"}, {w: "怎么", py: "zěnme", m: "Comment"}],
+                        sentence: { zh: "你在思考什么问题？", py: "Nǐ zài sīkǎo shénme wèntí?", fr: "À quel problème es-tu en train de réfléchir ?" }
+                    },
+                    {
+                        char: "着", pinyin: "zhe", meaning: "Particule d'action continue / état", strokes: 11,
+                        combos: [{w: "看着", py: "kànzhe", m: "En regardant"}, {w: "笑着", py: "xiàozhe", m: "En souriant"}],
+                        sentence: { zh: "房子的门大开着。", py: "Fángzi de mén dà kāizhe.", fr: "La porte de la maison est grand ouverte." }
+                    },
+                    {
+                        char: "而", pinyin: "ér", meaning: "Et puis, mais, et pourtant", strokes: 6,
+                        combos: [{w: "而且", py: "érqiě", m: "De plus"}, {w: "然而", py: "rán'ér", m: "Cependant"}],
+                        sentence: { zh: "他不仅聪明，而且非常谦虚。", py: "Tā bùjǐn cōngmíng, érqiě fēicháng qiānxū.", fr: "Il est non seulement intelligent, mais de plus très humble." }
+                    },
+                    {
+                        char: "之", pinyin: "zhī", meaning: "Particule possessive littéraire, ceci", strokes: 3,
+                        combos: [{w: "之前", py: "zhīqián", m: "Avant cela"}, {w: "之后", py: "zhīhòu", m: "Après cela"}],
+                        sentence: { zh: "在出差之前，必须准备好资料。", py: "Zài chūchāi zhīqián, bìxū zhǔnbèi hǎo zīliào.", fr: "Avant de partir en déplacement, il faut préparer les dossiers." }
+                    },
+                    {
+                        char: "为", pinyin: "wèi / wéi", meaning: "Pour, en vue de / faire, devenir", strokes: 4,
+                        combos: [{w: "为了", py: "wèile", m: "Afin de"}, {w: "因为", py: "yīnwèi", m: "Parce que"}],
+                        sentence: { zh: "为了提高汉语水平，我每天练习。", py: "Wèile tígāo hànyǔ shuǐpíng, wǒ měitiān liànxí.", fr: "Afin de hausser mon niveau de chinois, j'exerce tous les jours." }
+                    },
+                    {
+                        char: "不", pinyin: "bù", meaning: "Ne pas, négation du présent/futur", strokes: 4,
+                        combos: [{w: "不是", py: "bú shì", m: "Ne pas être"}, {w: "不用", py: "bú yòng", m: "Pas besoin"}],
+                        sentence: { zh: "我今天不上班。", py: "Wǒ jīntiān bù shàngbān.", fr: "Je ne travaille pas aujourd'hui." }
+                    }
+                ]
+            },
+            {
+                id: "actions_et_concepts",
+                radical: "核心动词与方位概念 (Actions, Orientations & Temps)",
+                name: "Actions, Orientations & Emplacements Essentiels",
+                specialty: "Mots-clés structurants définissant la direction, les positions spatiales et les verbes fondamentaux.",
+                characters: [
+                    {
+                        char: "来", pinyin: "lái", meaning: "Venir, arriver", strokes: 7,
+                        combos: [{w: "后来", py: "hòulái", m: "Par la suite"}, {w: "输来/年来", py: "lái de", m: "Venir de"}],
+                        sentence: { zh: "请大家到这里来集合。", py: "Qǐng dàjiā dào zhèlǐ lái jíhé.", fr: "S'il vous plaît venez tous vous rassembler ici." }
+                    },
+                    {
+                        char: "去", pinyin: "qù", meaning: "Aller, partir", strokes: 5,
+                        combos: [{w: "去年", py: "qùnián", m: "L'année dernière"}, {w: "出去", py: "chūqù", m: "Sortir"}],
+                        sentence: { zh: "我准备去超市买水果。", py: "Wǒ zhǔnbèi qù chāoshì mǎi shuǐguǒ.", fr: "Je m'apprête à aller au supermarché acheter des fruits." }
+                    },
+                    {
+                        char: "出", pinyin: "chū", meaning: "Sortir, produire, émerger", strokes: 5,
+                        combos: [{w: "出口", py: "chūkǒu", m: "Sortie"}, {w: "出现", py: "chūxiàn", m: "Apparaître"}],
+                        sentence: { zh: "请大家从大门出去。", py: "Qǐng dàjiā cóng dàmén chūqù.", fr: "Veuillez tous sortir par la grande porte." }
+                    },
+                    {
+                        char: "年", pinyin: "nián", meaning: "Année, âge", strokes: 6,
+                        combos: [{w: "今年", py: "jīnnián", m: "Cette année"}, {w: "去年", py: "qùnián", m: "L'année passée"}],
+                        sentence: { zh: "祝大家新年快乐，万事如意！", py: "Zhù dàjiā xīnnián kuàilè, wànshì rúyì!", fr: "Je vous souhaite à tous une bonne année et réussite !" }
+                    },
+                    {
+                        char: "后", pinyin: "hòu", meaning: "Après, arrière, derrière", strokes: 6,
+                        combos: [{w: "后面", py: "hòumiàn", m: "Derrière"}, {w: "以后", py: "yǐhòu", m: "À l'avenir"}],
+                        sentence: { zh: "图书馆就在教学楼后面。", py: "Túshūguǎn jiù zài jiàoxuélóu hòumiàn.", fr: "La bibliothèque se trouve juste derrière le bâtiment d'enseignement." }
+                    },
+                    {
+                        char: "前", pinyin: "qián", meaning: "Devant, avant", strokes: 9,
+                        combos: [{w: "前面", py: "qiánmiàn", m: "Devant"}, {w: "以前", py: "yǐqián", m: "Autrefois / avant"}],
+                        sentence: { zh: "请坐在最前面的空位上。", py: "Qǐng zuò zài zuì qiánmiàn de kòngwèi shàng.", fr: "Asseyez-vous sur le siège libre tout devant." }
+                    },
+                    {
+                        char: "里", pinyin: "lǐ", meaning: "À l'intérieur, li (unité)", strokes: 7,
+                        combos: [{w: "里面", py: "lǐmiàn", m: "À l'intérieur"}, {w: "这里", py: "zhèlǐ", m: "Ici"}],
+                        sentence: { zh: "书包里装着三本字典。", py: "Shūbāo lǐ zhuāngzhe sān běn zìdiǎn.", fr: "Il y a 3 dictionnaires dans le sac à dos." }
+                    },
+                    {
+                        char: "面", pinyin: "miàn", meaning: "Visage, surface, nouilles, côté", strokes: 9,
+                        combos: [{w: "前面", py: "qiánmiàn", m: "Devant"}, {w: "面包", py: "miànbāo", m: "Pain"}],
+                        sentence: { zh: "我们约在体育馆门前见面。", py: "Wǒmen yuē zài tǐyùguǎn mén qián jiànmiàn.", fr: "Nous avons rendez-vous devant le gymnase." }
+                    },
+                    {
+                        char: "中", pinyin: "zhōng", meaning: "Milieu, centre, Chine", strokes: 4,
+                        combos: [{w: "中国", py: "zhōngguó", m: "La Chine"}, {w: "中间", py: "zhōngjiān", m: "Au milieu"}],
+                        sentence: { zh: "他就坐在人群正中间。", py: "Tā jiù zuò zài rénqún zhèng zhōngjiān.", fr: "Il s'assied juste au milieu de la foule." }
+                    },
+                    {
+                        char: "方", pinyin: "fāng", meaning: "Carré, direction, endroit", strokes: 4,
+                        combos: [{w: "地方", py: "dìfang", m: "Lieu"}, {w: "方法", py: "fāngfǎ", m: "Méthode"}],
+                        sentence: { zh: "这是一个环境优美的地方。", py: "Zhè shì yí gè huánjìng yōuměi de dìfang.", fr: "C'est un endroit avec un très bel environnement." }
+                    }
+                ]
+            },
+            {
+                id: "notions_fondamentales",
+                radical: "抽象概念与实用动词 (Notions Abstraites & Verbes Pratiques)",
+                name: "Concepts Abstraits & Emplois Quotidiens",
+                specialty: "Regroupe l'existence, les capacités, les processus d'accomplissement, les choix et la conscience de soi.",
+                characters: [
+                    {
+                        char: "有", pinyin: "yǒu", meaning: "Avoir, y avoir", strokes: 6,
+                        combos: [{w: "有用", py: "yǒuyòng", m: "Utile"}, {w: "所有", py: "suǒyǒu", m: "Tous"}],
+                        sentence: { zh: "我有一个非常重要的消息。", py: "Wǒ yǒu yí gè fēicháng zhòngyào de xiāoxi.", fr: "J'ai une nouvelle extrêmement importante." }
+                    },
+                    {
+                        char: "能", pinyin: "néng", meaning: "Capacité, pouvoir, énergie", strokes: 10,
+                        combos: [{w: "能力", py: "nénglì", m: "Capacité"}, {w: "可能", py: "kěnéng", m: "Possible"}],
+                        sentence: { zh: "请问你能帮我一个忙吗？", py: "Qǐngwèn nǐ néng bāng wǒ yí gè máng ma?", fr: "Pouvez-vous m'aider s'il vous plaît ?" }
+                    },
+                    {
+                        char: "要", pinyin: "yào", meaning: "Vouloir, falloir, devoir", strokes: 9,
+                        combos: [{w: "主要", py: "zhǔyào", m: "Principal"}, {w: "需要", py: "xūyào", m: "Avoir besoin"}],
+                        sentence: { zh: "我们需要好好总结这次经验。", py: "Wǒmen xūyào hǎohǎo zǒngjié zhè cì jīngyàn.", fr: "Nous devons bien résumer cette expérience." }
+                    },
+                    {
+                        char: "就", pinyin: "jiù", meaning: "Alors, aussitôt, précisément", strokes: 12,
+                        combos: [{w: "就是", py: "jiùshì", m: "Exactement / c'est-à-dire"}, {w: "就好", py: "jiù hǎo", m: "Sera bien"}],
+                        sentence: { zh: "我准备好了就马上出发。", py: "Wǒ zhǔnbèi hǎo le jiù mǎshàng chūfā.", fr: "Dès que je suis prêt, je pars aussitôt." }
+                    },
+                    {
+                        char: "对", pinyin: "duì", meaning: "Correct, envers, paire", strokes: 5,
+                        combos: [{w: "对不起", py: "duìbuqǐ", m: "Désolé"}, {w: "对方", py: "duìfāng", m: "La partie adverse"}],
+                        sentence: { zh: "你的分析非常准确对极了。", py: "Nǐ de fēnxī fēicháng zhǔnquè duì jí le.", fr: "Ton analyse est tout à fait exacte et correcte." }
+                    },
+                    {
+                        char: "自", pinyin: "zì", meaning: "Soi-même, depuis", strokes: 6,
+                        combos: [{w: "自己", py: "zìjǐ", m: "Soi-même"}, {w: "自然", py: "zìrán", m: "Nature / naturel"}],
+                        sentence: { zh: "每个人都要学会独立思考自己决定。", py: "Měi gè rén dōu yào xuéhuì dúlì sīkǎo zìjǐ juédìng.", fr: "Chacun doit apprendre à penser par soi-même." }
+                    },
+                    {
+                        char: "用", pinyin: "yòng", meaning: "Utiliser, employer, utilité", strokes: 5,
+                        combos: [{w: "使用", py: "shǐyòng", m: "Employer"}, {w: "不用", py: "búyòng", m: "Inutile de"}],
+                        sentence: { zh: "我经常用电脑书写作业。", py: "Wǒ jīngcháng yòng diànnǎo shūxiě zuòyè.", fr: "J'utilise souvent un ordinateur pour rédiger mes devoirs." }
+                    },
+                    {
+                        char: "然", pinyin: "rán", meaning: "Ainsi, correct, brûler", strokes: 12,
+                        combos: [{w: "然后", py: "ránhòu", m: "Ensuite"}, {w: "自然", py: "zìrán", m: "Nature"}],
+                        sentence: { zh: "我们先听报告，然后再进行讨论。", py: "Wǒmen xiān tīng bàogào, ránhòu zài jìnxíng tǎolùn.", fr: "Nous écoutons le rapport d'abord, puis nous discutons ensuite." }
+                    },
+                    {
+                        char: "事", pinyin: "shì", meaning: "Affaire, chose, événement", strokes: 8,
+                        combos: [{w: "事情", py: "shìqing", m: "Affaire / événement"}, {w: "大事", py: "dàshì", m: "Événement d'importance"}],
+                        sentence: { zh: "今天有一件很重要的事情要处理。", py: "Jīntiān yǒu yí jiàn hěn zhòngyào de shìqing yào chǔlǐ.", fr: "Il y a une affaire très importante à traiter aujourd'hui." }
+                    },
+                    {
+                        char: "成", pinyin: "chéng", meaning: "Devenir, réussir, accomplir", strokes: 6,
+                        combos: [{w: "成功", py: "chénggōng", m: "Succès / réussir"}, {w: "完成", py: "wánchéng", m: "Terminer"}],
+                        sentence: { zh: "祝贺你顺利完成全部任务！", py: "Zhùhè nǐ shùnlì wánchéng quánbù rènwu!", fr: "Félicitations pour avoir accompli avec succès toutes tes tâches !" }
+                    },
+                    {
+                        char: "当", pinyin: "dāng", meaning: "Être, assumer, quand, égal", strokes: 6,
+                        combos: [{w: "当地", py: "dāngdì", m: "Local"}, {w: "当时", py: "dāngshí", m: "À ce moment-là"}],
+                        sentence: { zh: "他长大后想当一名医生。", py: "Tā zhǎngdà hòu xiǎng dāng yì míng yīshēng.", fr: "Quand il sera grand, il veut devenir médecin." }
+                    },
+                    {
+                        char: "开", pinyin: "kāi", meaning: "Ouvrir, démarrer, conduire", strokes: 4,
+                        combos: [{w: "开始", py: "kāishǐ", m: "Commencer"}, {w: "开心", py: "kāixīn", m: "Heureux"}],
+                        sentence: { zh: "会议准备在九点准时开始。", py: "Huìyì zhǔnbèi zài jiǔ diǎn zhǔnshí kāishǐ.", fr: "La réunion s'apprête à commencer à 9 heures précises." }
+                    },
+                    {
+                        char: "其", pinyin: "qí", meaning: "Ses, leurs, ce, cela", strokes: 8,
+                        combos: [{w: "其他", py: "qítā", m: "Autres"}, {w: "其中", py: "qízhōng", m: "Parmi eux"}],
+                        sentence: { zh: "其中有一位是来自法国的学者。", py: "Qízhōng yǒu yí wèi shì láizì fǎguó de xuézhě.", fr: "Parmi eux se trouve un chercheur venu de France." }
+                    },
+                    {
+                        char: "些", pinyin: "xiē", meaning: "Quelques, certains, un peu", strokes: 8,
+                        combos: [{w: "一些", py: "yìxiē", m: "Quelques"}, {w: "这些", py: "zhèxiē", m: "Ces... ci"}],
+                        sentence: { zh: "这些书都是关于中文学习的。", py: "Zhèxiē shū dōu shì guānyú zhōngwén xuéxí de.", fr: "Ces livres portent tous sur l'apprentissage du chinois." }
+                    },
+                    {
+                        char: "于", pinyin: "yú", meaning: "À, dans, par rapport à", strokes: 3,
+                        combos: [{w: "关于", py: "guānyú", m: "Concernant / à propos"}, {w: "位于", py: "wèiyú", m: "Situé à"}],
+                        sentence: { zh: "关于这个问题，我有不同看法。", py: "Guānyú zhè ge wèntí, wǒ yǒu bùtóng kànfǎ.", fr: "Concernant ce problème, j'ai un avis différent." }
+                    },
+                    {
+                        char: "我", pinyin: "wǒ", meaning: "Je, moi", strokes: 7,
+                        combos: [{w: "我们", py: "wǒmen", m: "Nous"}, {w: "我家", py: "wǒjiā", m: "Mon foyer"}],
+                        sentence: { zh: "很高兴今天能认识你！", py: "Hěn gāoxìng jīntiān néng rènshi nǐ!", fr: "Très heureux de pouvoir te rencontrer aujourd'hui !" }
+                    }
+                ]
+            }
+        ];
+
+        // Flatten database for quick searching
+        let ALL_CHARACTERS = [];
+        RADICAL_GROUPS.forEach(group => {
+            group.characters.forEach(c => {
+                ALL_CHARACTERS.push({
+                    ...c,
+                    groupId: group.id,
+                    radicalStr: group.radical,
+                    groupName: group.name,
+                    groupSpecialty: group.specialty
+                });
+            });
+        });
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            populateRadicalDropdown();
+            renderRadicalGroups(RADICAL_GROUPS);
+            updateCharCount(ALL_CHARACTERS.length);
+        });
+
+        // Populate dropdown filter options
+        function populateRadicalDropdown() {
+            const select = document.getElementById('radicalSelect');
+            RADICAL_GROUPS.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.id;
+                opt.textContent = `${g.radical} — ${g.name} (${g.characters.length})`;
+                select.appendChild(opt);
+            });
+        }
+
+        // Render radical groups & cards HTML
+        function renderRadicalGroups(groupsToRender) {
+            const container = document.getElementById('radicalGroupsContainer');
+            const noResults = document.getElementById('noResultsState');
+            
+            container.innerHTML = '';
+
+            let totalCount = 0;
+
+            if (groupsToRender.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            const fontClass = isKaiTiFont ? 'font-kaiti' : 'font-sans-zh';
+
+            groupsToRender.forEach(group => {
+                if (group.characters.length === 0) return;
+                totalCount += group.characters.length;
+
+                const section = document.createElement('section');
+                section.className = 'bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden transition hover:shadow-lg';
+                section.id = `group-${group.id}`;
+
+                // Header HTML for category
+                const headerHtml = `
+                    <div class="bg-gradient-to-r from-red-950 via-red-900 to-stone-900 text-white p-5 sm:p-6 border-b-2 border-amberGold-500/80">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl sm:text-4xl ${fontClass} text-amberGold-500 bg-black/30 w-12 h-12 rounded-xl flex items-center justify-center shadow-inner border border-amber-500/30">
+                                    ${group.radical.split(' ')[0]}
+                                </span>
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold tracking-tight text-amber-100 flex items-center gap-2">
+                                        <span>Radical ${group.radical}</span>
+                                        <span class="text-slate-300 font-normal text-xs sm:text-sm">— ${group.name}</span>
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-red-200/90 mt-1 max-w-3xl leading-relaxed">
+                                        <strong class="text-amber-300">Spécialité sémantique :</strong> ${group.specialty}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 bg-red-800/80 text-amber-200 text-xs rounded-full font-mono font-medium border border-red-700">
+                                ${group.characters.length} caractère${group.characters.length > 1 ? 's' : ''}
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                // Character Grid
+                let cardsHtml = `<div class="p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">`;
+
+                group.characters.forEach(c => {
+                    cardsHtml += `
+                        <div onclick="openModal('${c.char}')" class="group bg-slate-50 hover:bg-amber-50/60 rounded-xl p-3 sm:p-4 border border-slate-200 hover:border-amber-400 transition cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md relative overflow-hidden">
+                            <div class="absolute top-2 right-2 text-[10px] font-mono text-slate-400 group-hover:text-amber-700">
+                                ${c.strokes} traits
+                            </div>
+                            <div>
+                                <div class="text-center my-1">
+                                    <span class="text-4xl sm:text-5xl font-bold ${fontClass} text-slate-900 group-hover:text-red-700 transition transform group-hover:scale-105 inline-block">
+                                        ${c.char}
+                                    </span>
+                                </div>
+                                <div class="text-center font-mono text-xs font-bold text-amber-700 mt-1">
+                                    ${c.pinyin}
+                                </div>
+                                <div class="text-center text-xs text-slate-600 font-medium line-clamp-2 mt-1">
+                                    ${c.meaning}
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-400">
+                                <span class="truncate max-w-[80%] font-kaiti font-semibold text-slate-600">${c.combos[0] ? c.combos[0].w : ''}</span>
+                                <span class="text-red-600 font-bold group-hover:translate-x-0.5 transition">→</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                cardsHtml += `</div>`;
+
+                section.innerHTML = headerHtml + cardsHtml;
+                container.appendChild(section);
+            });
+
+            updateCharCount(totalCount);
+        }
+
+        // Toggle KaiTi vs Sans-Serif Mode
+        function toggleFontMode() {
+            isKaiTiFont = !isKaiTiFont;
+            const btnText = document.getElementById('fontToggleText');
+            if (isKaiTiFont) {
+                btnText.innerHTML = "Police : <strong>KaiTi (楷体)</strong>";
+            } else {
+                btnText.innerHTML = "Police : <strong>Standard Sans-Serif</strong>";
+            }
+            filterCharacters();
+        }
+
+        // Search & Filter Logic
+        function filterCharacters() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const selectedRadicalId = document.getElementById('radicalSelect').value;
+
+            const filteredGroups = RADICAL_GROUPS.map(group => {
+                if (selectedRadicalId !== 'ALL' && group.id !== selectedRadicalId) {
+                    return null;
+                }
+
+                const matchingChars = group.characters.filter(c => {
+                    const matchChar = c.char.includes(query);
+                    const matchPinyin = c.pinyin.toLowerCase().includes(query) || removeTones(c.pinyin).toLowerCase().includes(query);
+                    const matchMeaning = c.meaning.toLowerCase().includes(query);
+                    const matchCombos = c.combos.some(combo => combo.w.includes(query) || combo.m.toLowerCase().includes(query));
+
+                    return query === '' || matchChar || matchPinyin || matchMeaning || matchCombos;
+                });
+
+                if (matchingChars.length > 0) {
+                    return {
+                        ...group,
+                        characters: matchingChars
+                    };
+                }
+                return null;
+            }).filter(g => g !== null);
+
+            renderRadicalGroups(filteredGroups);
+        }
+
+        // Helper to remove tone marks for pinyin searching (ex: rén -> ren)
+        function removeTones(str) {
+            return str.normalize("NFD").replace(/[\u0300-\u066f]/g, "");
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('radicalSelect').value = 'ALL';
+            renderRadicalGroups(RADICAL_GROUPS);
+        }
+
+        function updateCharCount(count) {
+            document.getElementById('charCountDisplay').textContent = `${count} / 100 affichés`;
+        }
+
+        // Random character selection
+        function scrollRandomCharacter() {
+            const randomObj = ALL_CHARACTERS[Math.floor(Math.random() * ALL_CHARACTERS.length)];
+            openModal(randomObj.char);
+        }
+
+        // Modal Logic
+        function openModal(charSymbol) {
+            const charObj = ALL_CHARACTERS.find(c => c.char === charSymbol);
+            if (!charObj) return;
+
+            activeModalChar = charObj;
+
+            const fontClass = isKaiTiFont ? 'font-kaiti' : 'font-sans-zh';
+
+            const bigCharEl = document.getElementById('modalBigChar');
+            bigCharEl.textContent = charObj.char;
+            bigCharEl.className = `text-7xl ${fontClass} font-bold text-amber-300 bg-black/30 w-24 h-24 rounded-2xl flex items-center justify-center shadow-inner border border-white/20`;
+
+            document.getElementById('modalPinyin').textContent = charObj.pinyin;
+            document.getElementById('modalMeaningFr').textContent = charObj.meaning;
+            document.getElementById('modalRadicalTag').textContent = `Radical: ${charObj.radicalStr}`;
+            document.getElementById('modalStrokesTag').textContent = `Nombre de traits: ${charObj.strokes}`;
+            document.getElementById('modalRadicalDetail').innerHTML = `<strong>${charObj.groupName}</strong> : ${charObj.groupSpecialty}`;
+
+            // Combos rendering
+            const comboContainer = document.getElementById('modalCombosContainer');
+            comboContainer.innerHTML = '';
+            charObj.combos.forEach(cb => {
+                const item = document.createElement('div');
+                item.className = 'bg-slate-100 p-2.5 rounded-lg border border-slate-200 text-xs flex items-center justify-between';
+                item.innerHTML = `
+                    <div>
+                        <span class="${fontClass} text-base font-bold text-red-900 mr-2">${cb.w}</span>
+                        <span class="font-mono text-amber-800 text-[11px]">${cb.py}</span>
+                    </div>
+                    <span class="text-slate-600 font-medium">${cb.m}</span>
+                `;
+                comboContainer.appendChild(item);
+            });
+
+            // Sentence rendering
+            document.getElementById('modalSentZh').className = `text-xl font-bold text-slate-800 tracking-wide ${fontClass}`;
+            document.getElementById('modalSentZh').textContent = charObj.sentence.zh;
+            document.getElementById('modalSentPy').textContent = charObj.sentence.py;
+            document.getElementById('modalSentFr').textContent = `« ${charObj.sentence.fr} »`;
+
+            // Display modal
+            const modal = document.getElementById('charModal');
+            const modalContent = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('charModal');
+            const modalContent = document.getElementById('modalContent');
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal on click outside
+        document.getElementById('charModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('charModal')) {
+                closeModal();
+            }
+        });
+
+        // Speech Synthesis Audio Engine
+        function playSpeech(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop current speech
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.85; // slightly slower for language learners
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("La synthèse vocale n'est pas supportée par votre navigateur.");
+            }
+        }
+
+        function playAudioModal() {
+            if (activeModalChar) {
+                playSpeech(activeModalChar.char);
+            }
+        }
+
+        function playSentenceAudioModal() {
+            if (activeModalChar && activeModalChar.sentence) {
+                playSpeech(activeModalChar.sentence.zh);
+            }
+        }
+    </script>
+</body>
+</html>
